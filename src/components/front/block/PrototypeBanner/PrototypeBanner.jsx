@@ -10,7 +10,7 @@ export default function PrototypeBanner() {
                 Prototipo desarrollado para una hackathon · <strong>no es un sitio oficial de Rimac</strong>
             </span>
             {portfolioUrl && (
-                <a href={portfolioUrl} className="prototype-banner__link">← Volver al portafolio</a>
+                <a href={portfolioUrl} className="prototype-banner__link" target="_top">← Volver al portafolio</a>
             )}
         </div>
     );
