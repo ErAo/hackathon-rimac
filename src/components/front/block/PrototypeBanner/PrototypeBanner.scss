@@ -1,0 +1,29 @@
+.prototype-banner {
+    position: relative;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    padding: 8px 16px;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+
+    strong {
+        color: #fff;
+    }
+
+    &__link {
+        color: #93c5fd;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

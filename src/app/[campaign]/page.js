@@ -4,6 +4,12 @@ import CookieConsent from '@/components/front/module/CookieConsent/CookieConsent
 import Quiz from '@/components/front/Quiz/Quiz';
 import { notFound } from 'next/navigation'
 
+// Las campañas salen del JSON: se generan como páginas estáticas.
+export function generateStaticParams() {
+    return campaigns.map(({ slug }) => ({ campaign: slug }));
+}
+export const dynamicParams = false;
+
 export default function Page({params}) {
     const { campaign: slug } = params;
     const createCampaign = () => {
