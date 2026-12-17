@@ -18,7 +18,7 @@ const nextConfig = isExport
         },
         env: {
             NEXT_PUBLIC_BASE_PATH: basePath,
-            NEXT_PUBLIC_PORTFOLIO_URL: process.env.PORTFOLIO_URL ?? '/proyectos/hackathon-rimac/',
+            NEXT_PUBLIC_PORTFOLIO_URL: process.env.PORTFOLIO_URL ?? 'https://richarenas.com/proyectos/hackathon-rimac/',
         },
     }
     : {
