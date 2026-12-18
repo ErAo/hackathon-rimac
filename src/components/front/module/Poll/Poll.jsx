@@ -1,37 +1,34 @@
 import './Poll.scss'
 import CardImage from '@/components/front/block/CardImage/CardImage'
 
-export default function Poll({ data, step, onSelected }) {
-    const handleSelection = (value)=> {
-        onSelected(value, step)
+export default function Poll({ data, step, selected, onSelected }) {
+    const handleSelection = (option) => {
+        onSelected({ ...option.value, category: option.category }, step)
     }
     return (
         <div className="poll">
-            <div className="poll__header">
-                <div className="poll__header__title">{data.title}</div>
-            </div>
-            
+            <h2 className="poll__title">{data.title}</h2>
+
             <div className="poll__content">
                 {data.options.map((option) => (
-                    <button key={option.id} onClick={()=>handleSelection({
-                        ...option.value,
-                        category: option.category
-                    })}>
-                        <CardImage 
-                            src={`/poll${option.image}`} 
-                            width={144} 
+                    <button
+                        type="button"
+                        key={option.id}
+                        className="poll__option"
+                        aria-pressed={selected === option.value.value}
+                        onClick={() => handleSelection(option)}
+                    >
+                        <CardImage
+                            src={`/poll${option.image}`}
+                            width={144}
                             height={74}
-                            title={option.title} 
-                            alt={option.title} />
+                            title={option.title}
+                            alt="" />
                     </button>
                 ))}
             </div>
 
-            <div className="poll__footer">
-                <div className="poll__footer__content">
-                    {data.subtitle}
-                </div>
-            </div>
+            <p className="poll__subtitle">{data.subtitle}</p>
         </div>
     )
 }

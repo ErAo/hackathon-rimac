@@ -2,13 +2,21 @@
     display: flex;
     color: #fff;
     cursor: pointer;
-    flex: none;
     font-size: 12px;
     font-weight: 500;
     line-height: normal;
 
+    position: relative;
+
+    // Oculto a la vista, pero accesible con el teclado
     &__input {
-        display: none;
+        position: absolute;
+        opacity: 0;
+    }
+
+    &__input:focus-visible + .input_check__fake-checkbox {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
     }
 
     &__input:checked + .input_check__fake-checkbox {

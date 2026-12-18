@@ -45,11 +45,11 @@ export default function DropDown({
 
     return (
         <div className='dropdown'>
-            <div className="dropdown__selected" onClick={handleActive}>
+            <button type="button" className="dropdown__selected" onClick={handleActive} aria-expanded={active} aria-label={`Tipo de documento: ${selected}`}>
                 <span className="dropdown__selected__value">
                     {selected}
                 </span>
-            </div>
+            </button>
             <div className={`dropdown__drop${active ? ' dropdown__drop--active' : ''}`}>
                 <div className={`dropdown__options`}>
                     {options.map((option, index) => (

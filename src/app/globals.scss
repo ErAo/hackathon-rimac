@@ -8,30 +8,38 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.3) transparent;
 }
 
 html {
   font-size: 62.5%;
 }
 
+/* La app ocupa justo la pantalla: el aviso arriba y la campaña en el resto.
+   Si algo no cabe, se desplaza dentro de su pantalla, nunca la página. */
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   font-size: 1.6rem;
-  overflow: hidden auto;
-}
-
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
 }
 
 main {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
 /* global styles */
 
+button, input {
+  font-family: inherit;
+}
+
 button {
+  color: inherit;
   border: none;
   background: none;
   cursor: pointer;
@@ -85,5 +93,21 @@ button {
 
   &--bordered {
     border: 1px solid var(--color-primary);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.input_text__input:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

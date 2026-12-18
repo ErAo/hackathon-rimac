@@ -3,71 +3,99 @@
     height: 100%;
     position: relative;
     display: grid;
-    grid-template-rows: min-content auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: min-content minmax(0, 1fr);
 
     &__header {
-        width: 100%;
-        background: #fff;
         position: relative;
-        padding: 12px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        z-index: 3;
+        background: #fff;
+
+        &__bar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 8px 16px;
+        }
 
         &__back {
-            &__button {
-                color: var(--color-primary);
-                font-size: 14px;
-                font-weight: 400;
-                line-height: 20px;
-                display: flex;
-                gap: 10px;
-                align-items: center;
-            }
+            justify-self: start;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            min-height: 40px;
+            color: var(--color-primary);
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        &__count {
+            color: #5f6368;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         &__logo {
-            display: flex;
+            justify-self: end;
+        }
+    }
+
+    &__progress {
+        height: 4px;
+        background: #f3e4e6;
+
+        span {
+            display: block;
+            height: 100%;
+            background: var(--color-primary);
+            transform-origin: left;
+            transition: transform 0.35s ease-out;
         }
     }
 
     &__wrapper {
-        width: 100%;
-        margin: auto;
-        height: 100%;
         position: relative;
-        display: flex;
-        justify-content: center;
+        z-index: 1;
+        min-height: 0;
     }
 
+    // Solo se ve el paso activo: el anterior desaparece al instante y no se
+    // solapan los dos textos durante el cambio.
     &__step {
-        padding: 20px;
         position: absolute;
-        max-width: 400px;
-        overflow: hidden auto;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         display: flex;
-        align-items: center;
-        opacity: 0;
-        z-index: 1;
-        pointer-events: none;
-        transition: 0.3s;
+        overflow: hidden auto;
+        padding: 20px;
+        visibility: hidden;
+
+        &__content {
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+        }
 
         &--active {
-            opacity: 1;
-            z-index: 2;
-            pointer-events: auto;
+            visibility: visible;
+
+            .quiz_game__step__content {
+                animation: stepIn 0.3s ease-out;
+            }
+        }
+    }
+
+    @keyframes stepIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
         }
     }
 
     &::before {
         content: '';
         position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         background: url('~/src/assets/img/chat-form-box.png') no-repeat bottom right;
+        pointer-events: none;
     }
 }

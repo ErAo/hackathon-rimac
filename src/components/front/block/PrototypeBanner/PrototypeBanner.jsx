@@ -7,7 +7,7 @@ export default function PrototypeBanner() {
     return (
         <div className="prototype-banner" role="note">
             <span>
-                Prototipo desarrollado para una hackathon · <strong>no es un sitio oficial de Rimac</strong>
+                Prototipo de hackathon · <strong>no es un sitio oficial de Rimac</strong>
             </span>
             {portfolioUrl && (
                 <a href={portfolioUrl} className="prototype-banner__link" target="_top">← Volver al portafolio</a>

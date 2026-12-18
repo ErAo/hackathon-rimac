@@ -9,7 +9,7 @@
                 "identifier": 1,
                 "show": true,
                 "delay": 500,
-                "title": "Estamos cargando tu experiencia",
+                "title": "Vamos a conocerte",
                 "content": "¡Nos alegra verte por aquí!"
             },
             {
@@ -59,7 +59,7 @@
                 "show": false,
                 "delay": 500,
                 "title": "",
-                "content": "¿Quieres unirte a nuestras comunidades de bienestar en whatsapp?"
+                "content": "¿Quieres unirte a nuestras comunidades de bienestar en WhatsApp?"
             },
             {
                 "identifier": 5,
@@ -73,7 +73,7 @@
                 "show": false,
                 "delay": 500,
                 "title": "",
-                "content": "Ingresa tu número ¡Y sumate a la comunidad de bienestar más grande del Perú!"
+                "content": "Ingresa tu número y ¡súmate a la comunidad de bienestar más grande del Perú!"
             }
         ],
         "experience": {
@@ -81,32 +81,68 @@
                 {
                     "id": "2",
                     "value": "negativo",
-                    "title": "Designed",
-                    "image": "https://www.example.com/image1.jpg",
-                    "description": "This is the first category",
-                    "recomendation": "This is the first category recomendation",
-                    "meta_data": []
+                    "title": "El Maestro de la Tranquilidad",
+                    "image": "/results/maestro.webp",
+                    "power": "Serenidad Absoluta",
+                    "power_description": "Puedes calmar tu mente y cuerpo en cualquier situación.",
+                    "description": "Prefieres actividades relajantes y disfrutas de la tranquilidad de tu hogar. Te gusta leer, ver películas y pasar tiempo en calma.",
+                    "recommendations": [
+                        {
+                            "icon": "⏳",
+                            "title": "Incorporar movimiento",
+                            "text": "Realiza caminatas al aire libre de 20-30 minutos, tres veces por semana."
+                        },
+                        {
+                            "icon": "🧘",
+                            "title": "Ejercicio suave",
+                            "text": "Prueba taichí o yoga dos veces por semana para mantener tu cuerpo activo sin sacrificar la tranquilidad."
+                        }
+                    ]
                 },
                 {
                     "id": "3",
                     "value": "positivo",
-                    "title": "Designed",
-                    "image": "https://www.example.com/image1.jpg",
-                    "description": "This is the first category",
-                    "recomendation": "This is the first category recomendation",
-                    "meta_data": []
+                    "title": "El Guerrero del Bienestar",
+                    "image": "/results/guerrero.webp",
+                    "power": "Energía Inagotable",
+                    "power_description": "Tienes la capacidad de mantener altos niveles de energía durante todo el día.",
+                    "description": "Eres una persona que valora la actividad física y busca mantenerse en forma. Ya sea a través del ejercicio regular o de deportes, siempre estás en movimiento.",
+                    "recommendations": [
+                        {
+                            "icon": "⏳",
+                            "title": "Incorporar relajación",
+                            "text": "Dedica 10-15 minutos diarios a la meditación o a ejercicios de respiración para reducir el estrés."
+                        },
+                        {
+                            "icon": "🧘",
+                            "title": "Variedad en ejercicio",
+                            "text": "Prueba actividades como yoga o pilates una vez por semana para mantener la flexibilidad y la calma."
+                        }
+                    ]
                 },
                 {
                     "id": "4",
                     "value": "neutro",
-                    "title": "Designed",
-                    "image": "https://www.example.com/image1.jpg",
-                    "description": "This is the first category",
-                    "recomendation": "This is the first category recomendation",
-                    "meta_data": []
+                    "title": "El Estratega del Equilibrio",
+                    "image": "/results/estratega.webp",
+                    "power": "Equilibrio Perfecto",
+                    "power_description": "Tienes la habilidad de manejar tu tiempo y energía para mantener un estilo de vida saludable y balanceado.",
+                    "description": "Te esfuerzas por mantener un equilibrio en tu vida, manejando el estrés y buscando maneras de mantener tu bienestar general. Combinas actividades activas con momentos de relajación.",
+                    "recommendations": [
+                        {
+                            "icon": "⏳",
+                            "title": "Rutina de sueño",
+                            "text": "Asegúrate de dormir entre 7 y 8 horas cada noche para mantener tus niveles de energía y bienestar."
+                        },
+                        {
+                            "icon": "🧘",
+                            "title": "Mindfulness",
+                            "text": "Dedica 10 minutos al día a la práctica de mindfulness o meditación guiada para mantener tu equilibrio emocional y mental."
+                        }
+                    ]
                 }
             ],
-            "components" : [
+            "components": [
                 {
                     "type": "Swipe",
                     "title": "¿Dedicas minutos a meditar al iniciar tu día?",
@@ -114,7 +150,7 @@
                     "options": [
                         {
                             "id": "2",
-                            "image": "/swipe-1.png",
+                            "image": "/swipe-1.webp",
                             "value": [
                                 {
                                     "choice": "left",
@@ -139,11 +175,11 @@
                 {
                     "type": "Poll",
                     "title": "¿Qué tipo de ejercicio sueles disfrutar más?",
-                    "subtitle": "Haz click en la opción con la que más te identificas",
+                    "subtitle": "Haz clic en la opción con la que más te identificas",
                     "options": [
                         {
                             "id": "1",
-                            "image": "/yoga_pilates.png",
+                            "image": "/yoga_pilates.webp",
                             "category": "negativo",
                             "title": "Yoga o pilates",
                             "value": {
@@ -153,7 +189,7 @@
                         },
                         {
                             "id": "2",
-                            "image": "/running.png",
+                            "image": "/running.webp",
                             "category": "positivo",
                             "title": "Running o ciclismo",
                             "value": {
@@ -163,7 +199,7 @@
                         },
                         {
                             "id": "3",
-                            "image": "/gimnasio.png",
+                            "image": "/gimnasio.webp",
                             "category": "positivo",
                             "title": "Gimnasio",
                             "value": {
@@ -173,7 +209,7 @@
                         },
                         {
                             "id": "4",
-                            "image": "/natacion.png",
+                            "image": "/natacion.webp",
                             "category": "negativo",
                             "title": "Natación",
                             "value": {
@@ -185,12 +221,12 @@
                 },
                 {
                     "type": "Swipe",
-                    "title": "¿Te relaja ver una pelí o serie después del trabajo o estudio?",
+                    "title": "¿Te relaja ver una peli o serie después del trabajo o estudio?",
                     "subtitle": "Arrastra la imagen a la izquierda o derecha según tu preferencia.",
                     "options": [
                         {
                             "id": "2",
-                            "image": "/Peli.png",
+                            "image": "/Peli.webp",
                             "value": [
                                 {
                                     "choice": "left",
@@ -219,7 +255,7 @@
                     "options": [
                         {
                             "id": "2",
-                            "image": "/workout.png",
+                            "image": "/workout.webp",
                             "value": [
                                 {
                                     "choice": "left",
@@ -244,11 +280,11 @@
                 {
                     "type": "Poll",
                     "title": "¿Qué te preocupa últimamente?",
-                    "subtitle": "Haz click en la opción con la que más te identificas",
+                    "subtitle": "Haz clic en la opción con la que más te identificas",
                     "options": [
                         {
                             "id": "1",
-                            "image": "/estres.png",
+                            "image": "/estres.webp",
                             "category": "negativo",
                             "title": "El estrés y ansiedad",
                             "value": {
@@ -258,7 +294,7 @@
                         },
                         {
                             "id": "2",
-                            "image": "/energia.png",
+                            "image": "/energia.webp",
                             "category": "negativo",
                             "title": "La falta de energía",
                             "value": {
@@ -268,7 +304,7 @@
                         },
                         {
                             "id": "3",
-                            "image": "/burger.png",
+                            "image": "/burger.webp",
                             "category": "positivo",
                             "title": "No comer sano",
                             "value": {
@@ -278,9 +314,9 @@
                         },
                         {
                             "id": "4",
-                            "image": "/nohacer.png",
+                            "image": "/nohacer.webp",
                             "category": "positivo",
-                            "title": "No hacer ejercicios",
+                            "title": "No hacer ejercicio",
                             "value": {
                                 "key": "worries",
                                 "value": "workout"
@@ -295,7 +331,7 @@
                     "options": [
                         {
                             "id": "2",
-                            "image": "/fiesta.png",
+                            "image": "/fiesta.webp",
                             "value": [
                                 {
                                     "choice": "left",
@@ -319,12 +355,12 @@
                 },
                 {
                     "type": "Poll",
-                    "title": "¿Que es lo que motiva de mantenerte saludable?",
-                    "subtitle": "Haz click en la opción con la que más te identificas",
+                    "title": "¿Qué te motiva a mantenerte saludable?",
+                    "subtitle": "Haz clic en la opción con la que más te identificas",
                     "options": [
                         {
                             "id": "1",
-                            "image": "/sentir.png",
+                            "image": "/sentir.webp",
                             "category": "negativo",
                             "title": "Sentirme bien",
                             "value": {
@@ -334,9 +370,9 @@
                         },
                         {
                             "id": "2",
-                            "image": "/fisico.png",
+                            "image": "/fisico.webp",
                             "category": "positivo",
-                            "title": "Mejorar fisicamente",
+                            "title": "Mejorar físicamente",
                             "value": {
                                 "key": "motivation_health",
                                 "value": "rendimiento"
@@ -344,7 +380,7 @@
                         },
                         {
                             "id": "3",
-                            "image": "/prevenir.png",
+                            "image": "/prevenir.webp",
                             "category": "positivo",
                             "title": "Prevenir enfermedades",
                             "value": {
@@ -354,7 +390,7 @@
                         },
                         {
                             "id": "4",
-                            "image": "/reducir.png",
+                            "image": "/reducir.webp",
                             "category": "positivo",
                             "title": "Reducir el estrés",
                             "value": {
@@ -371,7 +407,7 @@
                     "options": [
                         {
                             "id": "2",
-                            "image": "/reading.png",
+                            "image": "/reading.webp",
                             "value": [
                                 {
                                     "choice": "left",
@@ -395,12 +431,12 @@
                 },
                 {
                     "type": "Swipe",
-                    "title": "¿Disfrutar tus fines de semana al aire libre?",
+                    "title": "¿Disfrutas tus fines de semana al aire libre?",
                     "subtitle": "Arrastra la imagen a la izquierda o derecha según tu preferencia.",
                     "options": [
                         {
                             "id": "2",
-                            "image": "/libre.png",
+                            "image": "/libre.webp",
                             "value": [
                                 {
                                     "choice": "left",

@@ -1,9 +1,8 @@
 import './Bubble.scss'
 import { useState, useEffect } from 'react'
 
-export default function Bubble({ 
-    children, 
-    show, 
+export default function Bubble({
+    children,
     delay = 0,
     onShow = () => {}
 }) {
@@ -20,9 +19,9 @@ export default function Bubble({
     }, [])
 
     return (
-        <div className={`bubble${show ? ' bubble--active' : ''}`}>
+        <div className="bubble">
             {typing ?
-                <div className="bubble__typing">
+                <div className="bubble__typing" aria-label="Escribiendo">
                     <div className="bubble__typing__dot"></div>
                     <div className="bubble__typing__dot"></div>
                     <div className="bubble__typing__dot"></div>

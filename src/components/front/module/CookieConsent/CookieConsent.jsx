@@ -1,37 +1,38 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './CookieConsent.scss'
 
-export default function CookieConsent() {
-    const [ show, setShow ] = useState(true)
-    const setStorage = (key, value) => {
-        window?.localStorage.setItem(key, value)
-    }
+const KEY = 'cookie-consent'
 
-    const handleAccept = () => {
-        setStorage('cookie-consent', 'accepted')
+export default function CookieConsent() {
+    const [ show, setShow ] = useState(false)
+
+    // Se decide tras montar: el HTML estático no conoce el localStorage.
+    useEffect(() => {
+        try {
+            setShow(!window.localStorage.getItem(KEY))
+        } catch(e) {
+            setShow(false)
+        }
+    }, [])
+
+    const handleChoice = (choice) => {
+        try {
+            window.localStorage.setItem(KEY, choice)
+        } catch(e) {}
         setShow(false)
     }
 
-    const cookiesAccepted = () => {
-        try {
-            return window?.localStorage?.getItem('cookie-consent') === 'accepted'
-        }catch(e){
-            return true
-        }
-    }
-
-
     return (
-        show && cookiesAccepted() === false &&
-        <div className="cookie_consent">
+        show &&
+        <div className="cookie_consent" role="dialog" aria-labelledby="cookie-title">
             <div className="cookie_consent__content">
-                <h4>Uso de Cookies</h4>
-                <p>En RIMAC utilizamos cookies para mantener nuestro sitio seguro y darte una mejor experiencia personalizada. Obtén más información en nuestra <a >política de cookies</a>. Habilita todas las cookies haciendo clic en Aceptar o configura su uso desde la opción Configurar.</p>
+                <h4 id="cookie-title">Uso de Cookies</h4>
+                <p>Utilizamos cookies para mantener el sitio seguro y darte una mejor experiencia personalizada. Puedes aceptarlas todas o quedarte solo con las necesarias.</p>
 
                 <div className="cookie_consent__actions">
-                    <button className='button button--full button--bordered'>Configurar</button>
-                    <button className='button button--full button--primary' onClick={handleAccept}>Aceptar</button>
+                    <button type="button" className='button button--full button--bordered' onClick={() => handleChoice('necessary')}>Solo necesarias</button>
+                    <button type="button" className='button button--full button--primary' onClick={() => handleChoice('accepted')}>Aceptar</button>
                 </div>
             </div>
         </div>

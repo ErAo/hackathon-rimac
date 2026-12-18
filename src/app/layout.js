@@ -2,7 +2,7 @@ import { Poppins } from "next/font/google";
 import "./globals.scss";
 import PrototypeBanner from "@/components/front/block/PrototypeBanner/PrototypeBanner";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ['300', '400', '700', '900']});
+const poppins = Poppins({ subsets: ["latin"], weight: ['400', '500', '600', '700']});
 
 export const metadata = {
   title: "Hackathon Rimac · Prototipo de campañas conversacionales",

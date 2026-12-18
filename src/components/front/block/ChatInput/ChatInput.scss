@@ -1,0 +1,27 @@
+.chat_input {
+    width: 100%;
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .input_text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dropdown,
+        .button--icon {
+            flex: none;
+        }
+    }
+
+    &__note {
+        margin-top: 10px;
+        color: #5f6368;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: center;
+    }
+}

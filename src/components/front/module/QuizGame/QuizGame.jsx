@@ -9,63 +9,46 @@ export default function QuizGame({ data, handle }) {
     const [step, setStep] = useState(1);
     const [quizData, setQuizData] = useState({});
     const components = data.experience.components || [];
+    const total = components.length;
 
-    const handleLastStep = (data) => {
-        handle(Object.values(data))
-    }
-
-    const handleChangeStep = (step, newData)=> {
-        if(components.length < step) {
-            return handleLastStep(newData)
-        }
-        setStep(step)
-    }
-
-    const handleSwipeValue = (value, step) => {
-        const newData = {
-            ...quizData,
-            [step] : value
-        }
-        setQuizData({...newData})
-        handleChangeStep(step + 1, newData)
-    }
-
-    const handlePollSelection = (value, step) => {
-        const newData = {
-            ...quizData,
-            [step] : value
-        }
-        setQuizData({...newData})
-        handleChangeStep(step + 1, newData)
-    }
-
-    const handleBack = () => {
-        if(step === 1) {
-            return 
-        }
-        setStep(step - 1)
+    const handleAnswer = (value, answered) => {
+        const newData = { ...quizData, [answered]: value }
+        setQuizData(newData)
+        if(answered >= total) return handle(Object.values(newData))
+        setStep(answered + 1)
     }
 
     return (
         <div className="quiz_game">
             <div className="quiz_game__header">
-                <div className="quiz_game__header__back">
-                    <button className='quiz_game__header__back__button' onClick={handleBack}>
-                        <Image src={chevronLeft} width={14} height={14} alt='Icon chevron left'/>
+                <div className="quiz_game__header__bar">
+                    <button
+                        type="button"
+                        className='quiz_game__header__back'
+                        style={{ visibility: step === 1 ? 'hidden' : 'visible' }}
+                        onClick={() => setStep(step - 1)}>
+                        <Image src={chevronLeft} width={14} height={14} alt=''/>
                         Anterior
                     </button>
+                    <span className="quiz_game__header__count" aria-live="polite">{step} de {total}</span>
+                    <Image className="quiz_game__header__logo" src='/rimac-iso.png' width={45} height={24} alt='Rimac'/>
                 </div>
-                <div className="quiz_game__header__logo">
-                    <Image src='/rimac-iso.png' width={45} height={16} alt='Rimac red iso'/>
+                <div className="quiz_game__progress" aria-hidden="true">
+                    <span style={{ transform: `scaleX(${step / total})` }}></span>
                 </div>
             </div>
             <div className="quiz_game__wrapper">
-                {components.map((component, index) => (
-                   <div key={index} className={`quiz_game__step${step === index + 1 ? ' quiz_game__step--active' : ''}`} data-step={index + 1}>
-                        {component.type === 'Poll' && <Poll data={component} onSelected={handlePollSelection} step={index + 1}/>}
-                        {component.type === 'Swipe' && <Swipe onSwipeLeft={handleSwipeValue} onSwipeRight={handleSwipeValue} data={component} step={index + 1} />}
-                    </div>
-                ))}
+                {components.map((component, index) => {
+                    const number = index + 1
+                    return (
+                        <div key={number} className={`quiz_game__step${step === number ? ' quiz_game__step--active' : ''}`} data-step={number}>
+                            <div className="quiz_game__step__content">
+                                {component.type === 'Poll' && <Poll data={component} selected={quizData[number]?.value} onSelected={handleAnswer} step={number}/>}
+                                {component.type === 'Swipe' && <Swipe onSwipeLeft={handleAnswer} onSwipeRight={handleAnswer} data={component} step={number} />}
+                            </div>
+                        </div>
+                    )
+                })}
             </div>
         </div>
     )

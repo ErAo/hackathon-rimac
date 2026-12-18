@@ -15,15 +15,24 @@
 
     &--rounded {
         border-radius: 24px;
-        padding: 16px 12px;
+        padding: 14px 16px;
         background: #FFF;
         box-shadow: 0px 7px 14px 0px rgba(170, 0, 0, 0.15);
 
+        &:focus-within {
+            outline: 2px solid var(--color-primary);
+        }
+
         & .input_text__input {
-            color: #797979;
+            color: #000;
             font-size: 16px;
             font-weight: 400;
             line-height: 20px;
+
+            &::placeholder {
+                color: #797979;
+                opacity: 1;
+            }
         }
     }
 

@@ -13,13 +13,13 @@ export default function QuizStart({
     return (
         <div className="quiz_start">
             <div className="quiz_start__wrapper">
-                <Image src={figureSvg} className='quiz_start__image' alt='Figurin image'/>
-                <h1 className='quiz_start__title'>Descubre que que figurin eres</h1>
+                <Image src={figureSvg} className='quiz_start__image' alt='' priority/>
+                <h1 className='quiz_start__title'>Descubre qué figurín eres</h1>
                 <button onClick={handleNext} className='button button--full'>Comenzar ahora</button>
                 <InputCheck type='checkbox'>
                     Acepto el uso de datos personales y gestión comercial.
                 </InputCheck>
-                <Image src={logoSvg} className='quiz_start__logo' alt='Rimac logo'/>
+                <Image src={logoSvg} className='quiz_start__logo' alt='Rimac'/>
             </div>
         </div>
     )

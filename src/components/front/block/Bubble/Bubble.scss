@@ -1,27 +1,30 @@
 .bubble {
+    flex: none;
     border-radius: 24px 24px 24px 0px;
-    background: rgba(255, 255, 255, 0.20);
-    box-shadow: 0px 7px 14px 0px rgba(170, 0, 0, 0.15);
-    padding: 16px;
-    width: max-content;
-    opacity: 0;
-    transform: scaleY(0);
-    transform-origin: bottom;
-    position: absolute;
+    background: #FFF;
+    box-shadow: 0px 7px 14px 0px rgba(170, 0, 0, 0.12);
+    padding: 14px 16px;
+    width: fit-content;
+    max-width: min(100%, 420px);
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    transform-origin: bottom left;
+    animation: bubbleIn 0.25s ease-out;
 
-    &--active {
-        transform: scaleY(1);
-        position: relative;
-        opacity: 1;
+    @keyframes bubbleIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px) scale(0.96);
+        }
     }
 
     &__typing {
-        position: relative;
-        margin-left: 5px;
-        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        height: 23px;
 
         &__dot {
-            float: left;
             width: 8px;
             height: 8px;
             margin: 0 4px;
