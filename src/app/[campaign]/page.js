@@ -10,8 +10,8 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-export default function Page({params}) {
-    const { campaign: slug } = params;
+export default async function Page({params}) {
+    const { campaign: slug } = await params;
     const createCampaign = () => {
         const response = campaigns.find(campaign => campaign.slug === slug);
         return response;

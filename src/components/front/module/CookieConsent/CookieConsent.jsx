@@ -1,26 +1,29 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import './CookieConsent.scss'
 
 const KEY = 'cookie-consent'
 
-export default function CookieConsent() {
-    const [ show, setShow ] = useState(false)
+const subscribe = () => () => {}
+const isAnswered = () => {
+    try {
+        return Boolean(window.localStorage.getItem(KEY))
+    } catch(e) {
+        return true
+    }
+}
 
-    // Se decide tras montar: el HTML estático no conoce el localStorage.
-    useEffect(() => {
-        try {
-            setShow(!window.localStorage.getItem(KEY))
-        } catch(e) {
-            setShow(false)
-        }
-    }, [])
+export default function CookieConsent() {
+    const [ closed, setClosed ] = useState(false)
+    // En el HTML estático no hay localStorage: ahí se da por respondido.
+    const answered = useSyncExternalStore(subscribe, isAnswered, () => true)
+    const show = !answered && !closed
 
     const handleChoice = (choice) => {
         try {
             window.localStorage.setItem(KEY, choice)
         } catch(e) {}
-        setShow(false)
+        setClosed(true)
     }
 
     return (
